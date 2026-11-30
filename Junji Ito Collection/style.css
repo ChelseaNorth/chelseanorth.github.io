@@ -1,0 +1,664 @@
+/* =========================================================
+   THE ITO SHELF  -  style.css
+   Comic theme: black / paper / one red accent, halftone dots,
+   thick panel borders, hard offset shadows.
+   ========================================================= */
+
+:root {
+  --ink: #0b0b0c;
+  --paper: #f3ecda;
+  --red: #d4202b;
+  --purple: #3b2f6e;
+
+  /* One height drives everything, so the spine on the home page and the
+     cover on the book page are exactly the same size. */
+  --h: min(64vh, 620px, calc((100vw - 32px) / 1.25));
+  --w: calc(var(--h) * 0.624);   /* cover width  (cover image is 624 x 1000) */
+  --d: calc(var(--h) / 7);       /* spine width  (spine photo is 240 x 1680) */
+
+  --display: "Bangers", "Impact", "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+  --body: "Comic Neue", "Comic Sans MS", "Chalkboard SE", "Segoe Print", sans-serif;
+
+  --flip-ease: cubic-bezier(.65, 0, .25, 1);
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--ink); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--paper);
+  font-family: var(--body);
+  background: var(--ink);
+  overflow-x: hidden;
+  animation: fade-in .5s ease both;
+}
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- comic background: action lines + halftone dots ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: repeating-conic-gradient(from 0deg at 50% 55%, #1a0a0c 0 5deg, #0e0e10 5deg 10deg);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .55;
+  background-image: radial-gradient(circle, rgba(212, 32, 43, .6) 0 2px, transparent 2.6px);
+  background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 55%, transparent 22%, #000 85%);
+          mask-image: radial-gradient(ellipse at 50% 55%, transparent 22%, #000 85%);
+}
+
+
+/* =========================================================
+   THE BOOK  (a 3D box: front cover, spine, back, page edges)
+   ========================================================= */
+.book3d {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--w);
+  height: var(--h);
+  margin-left: calc(var(--w) / -2);
+  transform-style: preserve-3d;
+  /* 90deg = spine faces you. translateZ pushes the book back so the SPINE
+     (not the book's centre) sits on the flat screen plane, right on the shelf. */
+  transform: translateZ(calc(var(--w) / -2)) rotateY(90deg);
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.face { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+.face.front {
+  inset: 0;
+  transform: translateZ(calc(var(--d) / 2));
+  background: url("images/soichi-cover.jpg") center / 100% 100%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+
+.face.spine {
+  top: 0;
+  height: 100%;
+  width: var(--d);
+  left: calc(50% - var(--d) / 2);
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+  background: url("images/soichi-spine.png") center / 100% 100%;
+}
+
+.face.back {
+  inset: 0;
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+  background: var(--purple);
+}
+
+.face.fore-edge {
+  top: 0;
+  height: 100%;
+  width: var(--d);
+  left: calc(50% - var(--d) / 2);
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+  background: repeating-linear-gradient(90deg, #efe8d6 0 2px, #d6cdb6 2px 3px);
+}
+
+.face.top {
+  left: 0;
+  width: 100%;
+  height: var(--d);
+  top: calc(50% - var(--d) / 2);
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
+  background: repeating-linear-gradient(0deg, #efe8d6 0 2px, #d6cdb6 2px 3px);
+}
+
+.face.bottom {
+  left: 0;
+  width: 100%;
+  height: var(--d);
+  top: calc(50% - var(--d) / 2);
+  transform: rotateX(-90deg) translateZ(calc(var(--h) / 2));
+  background: repeating-linear-gradient(0deg, #efe8d6 0 2px, #d6cdb6 2px 3px);
+}
+
+
+/* =========================================================
+   HOME PAGE
+   ========================================================= */
+body.home {
+  display: flex;
+  flex-direction: column;
+}
+
+.masthead,
+.stage,
+.fine { position: relative; z-index: 2; }
+
+.masthead { padding: 22px clamp(16px, 4vw, 40px) 0; }
+
+.logo {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(44px, 7vw, 84px);
+  line-height: .95;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--paper);
+  text-shadow: 4px 4px 0 var(--red), 8px 8px 0 #000;
+  transform: rotate(-2deg);
+  transform-origin: left bottom;
+}
+
+.caption {
+  display: inline-block;
+  margin: 14px 0 0 4px;
+  padding: 4px 12px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--red);
+  transform: rotate(-1deg);
+}
+
+.stage {
+  flex: 1;
+  min-height: calc(var(--h) + 90px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  perspective: 1800px;
+}
+
+/* the clickable book */
+.book-link {
+  position: relative;
+  display: block;
+  width: var(--d);
+  height: var(--h);
+  margin-bottom: 28px;                       /* sits on top of the shelf board */
+  transform-style: preserve-3d;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* hover / keyboard focus: the book tilts out a little so you can see the cover edge */
+.book-link:hover .book3d,
+.book-link:focus-visible .book3d {
+  transform: translateZ(calc(var(--w) / -2 + 26px)) rotateY(76deg);
+}
+
+.book-link:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 3px dashed var(--red);
+}
+
+/* the shelf board */
+.shelf {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28px;
+  background: linear-gradient(#4a352a, #24180f);
+  border-top: 4px solid #000;
+  border-bottom: 4px solid #000;
+  box-shadow: 0 -4px 0 var(--red);
+}
+
+.shadow {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  width: calc(var(--d) * 2.6);
+  height: 22px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .75), transparent 70%);
+}
+
+/* comic speech bubble */
+.bubble {
+  position: absolute;
+  left: calc(50% + var(--d) / 2 + 48px);
+  top: 18%;
+  max-width: 260px;
+  margin: 0;
+  padding: 14px 20px;
+  font-family: var(--display);
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.1;
+  letter-spacing: 1px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  box-shadow: 6px 6px 0 var(--red);
+  transform: rotate(2deg);
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+/* bubble tail, pointing at the spine */
+.bubble::before,
+.bubble::after {
+  content: "";
+  position: absolute;
+  top: 40px;
+  border-style: solid;
+  border-color: transparent;
+}
+.bubble::before {                            /* black outline of tail */
+  left: -34px;
+  border-width: 14px 30px 14px 0;
+  border-right-color: var(--ink);
+}
+.bubble::after {                             /* paper-coloured fill of tail */
+  left: -25px;
+  border-width: 10px 24px 10px 0;
+  border-right-color: var(--paper);
+  top: 44px;
+}
+
+@keyframes bob {
+  0%, 100% { transform: rotate(2deg) translateY(0); }
+  50%      { transform: rotate(2deg) translateY(-6px); }
+}
+
+.fine {
+  padding: 12px 16px 16px;
+  text-align: center;
+  font-size: 13px;
+  opacity: .8;
+  background: var(--ink);
+}
+
+/* ---------- the transition: spine flips to show the cover ---------- */
+body.opening .book-link .book3d {
+  /* cover ends flat on the screen plane, same size as on the book page */
+  transform: translateY(var(--dy, 0px)) translateZ(calc(var(--d) / -2)) rotateY(0deg);
+  transition: transform 1.3s var(--flip-ease);
+}
+
+.masthead, .bubble, .shelf, .shadow, .fine { transition: opacity .6s ease; }
+
+body.opening .masthead,
+body.opening .bubble,
+body.opening .shelf,
+body.opening .shadow,
+body.opening .fine { opacity: 0; }
+
+
+/* =========================================================
+   BOOK PAGE  (the open book)
+   ========================================================= */
+body.book-page {
+  display: grid;
+  place-items: center;
+}
+
+.close {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  z-index: 10;
+  padding: 6px 16px;
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--red);
+  transition: transform .1s, box-shadow .1s;
+}
+.close:hover,
+.close:focus-visible {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--red);
+  outline: none;
+}
+
+.scene {
+  position: relative;
+  z-index: 2;
+  perspective: 2400px;
+}
+
+/* soft shadow on the table under the book */
+.scene::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -34px;
+  width: calc(var(--w) * 1.15);
+  height: 46px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .7), transparent 70%);
+  transition: width 1.2s var(--flip-ease);
+  z-index: -1;
+}
+body.opened .scene::after { width: calc(var(--w) * 2.2); }
+
+.openbook {
+  position: relative;
+  width: calc(var(--w) * 2);
+  height: var(--h);
+  transform-style: preserve-3d;
+  transform: translateX(calc(var(--w) / -2));       /* closed: cover is centred */
+  transition: transform 1.2s var(--flip-ease) .1s;
+}
+body.opened .openbook { transform: translateX(0); }   /* open: spread is centred */
+
+/* dark hard-cover board behind the pages (fades in once open) */
+.board {
+  position: absolute;
+  inset: -12px;
+  background: var(--purple);
+  border: 4px solid var(--ink);
+  transform: translateZ(-3px);
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+body.opened .board { opacity: 1; transition-delay: .7s; }
+
+/* ---------- pages ---------- */
+.page {
+  position: absolute;
+  top: 0;
+  width: var(--w);
+  height: var(--h);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.page.right {
+  left: var(--w);
+  /* everything inside is in "em", and the font size is tied to the book's
+     height, so the page looks the same at any window size */
+  font-size: calc(var(--h) * .0235);
+  line-height: 1.4;
+  padding: 1.5em 1.8em 1.2em 2.2em;
+  display: flex;
+  flex-direction: column;
+  gap: .6em;
+  overflow: hidden;
+  box-shadow: 5px 0 0 #e4dcc6, 9px 0 0 #d2c9b1;
+}
+
+/* gutter shading */
+.page.right::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 34px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .3), transparent);
+  pointer-events: none;
+}
+
+.kicker {
+  margin: 0;
+  font-size: .72em;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.book-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 4.4em;
+  line-height: .9;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0 var(--red);
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  padding: 0 .8em;
+  font-size: .75em;
+  white-space: nowrap;
+  font-weight: 700;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+.chip.hot { background: var(--red); color: #fff; }
+
+/* the one-liner looks like a speech bubble */
+.hook {
+  position: relative;
+  margin: .2em 0 .3em;
+  padding: .5em .8em;
+  font-family: var(--display);
+  font-size: 1.3em;
+  line-height: 1.12;
+  letter-spacing: .5px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--ink);
+  text-align: center;
+}
+
+.story { margin: 0; font-size: .96em; }
+
+.take { margin: 0; padding: .5em .8em; background: #fff3a8; border: 2px solid var(--ink); transform: rotate(-1deg); }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: auto 0 0;
+}
+.facts div {
+  text-align: center;
+  padding: 6px 4px;
+  border: 3px solid var(--ink);
+  background: #fff;
+}
+.facts dt { font-family: var(--display); font-size: 1.7em; line-height: 1; margin: 0; letter-spacing: 1px; }
+.facts dd { margin: 0; font-size: .8em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+
+.fine-print { margin: 6px 0 0; font-size: .75em; opacity: .75; }
+
+
+/* ---------- the flipping cover (front = cover, back = left page) ---------- */
+.flip {
+  position: absolute;
+  top: 0;
+  left: var(--w);
+  width: var(--w);
+  height: var(--h);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: translateZ(1px) rotateY(0deg);
+  transition: transform 1.3s var(--flip-ease) .15s;
+}
+body.opened .flip { transform: translateZ(1px) rotateY(-180deg); }
+
+.side {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.side.front {
+  background: url("images/soichi-cover.jpg") center / 100% 100%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+
+/* LEFT PAGE: the manga page is "taped in" like a scrapbook,
+   so nothing gets cropped or stretched. */
+.side.back {
+  transform: rotateY(180deg);
+  background: var(--paper);
+  overflow: hidden;
+  padding: calc(var(--w) * .07) calc(var(--w) * .1) 0 calc(var(--w) * .07);
+  font-size: calc(var(--h) * .0235);
+}
+.snap {
+  position: relative;
+  margin: 0;
+  background: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  transform: rotate(-1deg);
+}
+.snap img { display: block; width: 100%; height: auto; }
+.tape {
+  position: absolute;
+  top: -.9em;
+  left: 50%;
+  width: 6em;
+  height: 1.6em;
+  transform: translateX(-50%) rotate(2deg);
+  background: rgba(255, 228, 120, .85);
+  border-left: 2px dashed rgba(0, 0, 0, .15);
+  border-right: 2px dashed rgba(0, 0, 0, .15);
+}
+.snap-caption {
+  margin: 1.3em 0 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: .85em;
+  color: var(--ink);
+}
+/* gutter shading on the left page */
+.side.back::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 34px;
+  background: linear-gradient(270deg, rgba(0, 0, 0, .3), transparent);
+  pointer-events: none;
+}
+
+.warn {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 2px 10px;
+  font-family: var(--display);
+  font-size: 1.1em;
+  letter-spacing: 1px;
+  color: #fff;
+  background: var(--red);
+  border: 2px solid var(--ink);
+  transform: rotate(-2deg);
+}
+
+
+/* =========================================================
+   SMALL SCREENS + REDUCED MOTION
+   ========================================================= */
+@media (max-width: 700px) {
+  .bubble {
+    left: 50%;
+    top: 4%;
+    transform: translateX(-50%) rotate(2deg);
+    animation: none;
+    max-width: 80%;
+    text-align: center;
+  }
+  .bubble::before, .bubble::after { display: none; }
+  .close { top: 10px; left: 10px; font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+/* ---------- more pages under the book ---------- */
+
+/* lets the page scroll, and keeps the book centered on the first screen */
+body.book-page { display: block; }
+body.book-page .scene {
+  width: calc(var(--w) * 2);
+  margin: calc((100vh - var(--h)) / 2) auto;
+}
+
+/* "More pages" button at the bottom of the screen */
+.scroll-hint {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  z-index: 10;
+  transform: translateX(-50%);
+  padding: 4px 14px;
+  font-family: var(--display);
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--red);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .5s ease 1.2s;
+}
+body.opened .scroll-hint { opacity: 1; pointer-events: auto; }
+
+/* the gallery */
+.more-pages {
+  position: relative;
+  z-index: 2;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 24px 90px;
+}
+
+.more-pages h2 {
+  margin: 0 0 30px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 56px);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--paper);
+  text-shadow: 3px 3px 0 var(--red);
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 34px;
+  align-items: start;   /* <-- add this line: each card is only as tall as its picture */
+}
+
+.page-card {
+  margin: 0;
+  background: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--red);
+  transform: rotate(-1deg);
+}
+.page-card:nth-child(even) { transform: rotate(1deg); }
+
+.page-card img { display: block; width: 100%; height: auto; }
+
+.page-card figcaption {
+  padding: 8px 12px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--paper);
+  border-top: 3px solid var(--ink);
+}
