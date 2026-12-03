@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tomie | Junji Ito Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="book-page">
+
+  <a class="close" id="closeBtn" href="shelf.html">&larr; Close book</a>
+
+  <main class="scene">
+    <div class="openbook">
+
+      <!-- dark cover board behind the spread -->
+      <div class="board"></div>
+
+      <!-- RIGHT PAGE: the story -->
+      <section class="page right">
+        <p class="kicker">Junji Ito Story Collection &middot; VIZ Media</p>
+        <h1 class="book-title">Tomie</h1>
+
+        <div class="chips">
+          <span class="chip">Supernatural</span>
+          <span class="chip">Short stories</span>
+        </div>
+
+        <p class="hook">The immortal Tomie!</p>
+
+        <p class="story">
+          Tomie is an irresesible woman who drives people to obsession and madness. This obsession always leads them to murder and dismember Tomie.
+          From the dismemberment, each part grows into a new Tomie. This is Junji Ito's debut story which was published in 1987!
+        </p>
+
+        <!--Boxes on the bottom of the book-->
+
+        <dl class="facts">
+          <div><dt>20</dt><dd>stories</dd></div>
+          <div><dt>752<dd>pages</dd></div>
+          <div><dt>$35</dt><dd>price</dd></div>
+        </dl>
+
+    
+      </section>
+
+      <!-- THE FLIPPING COVER: front = cover, back = left page (a manga page) -->
+      <div class="flip">
+       <div class="side front" role="img" aria-label="Tomie book cover"
+     style="background-image: url('https://m.media-amazon.com/images/I/81QDxVfY65L._AC_UF1000,1000_QL80_.jpg'); background-size: cover; background-position: center;"></div>
+        <div class="side back">
+          <figure class="snap">
+            <span class="tape"></span>
+            <img src="images/tomie-page.jpg" alt="A manga page from Tomie">
+        
+          </figure>
+          <p class="snap-caption">A page from my copy</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+<a class="scroll-hint" href="#morePages">More pages &darr;</a>
+
+    <section class="more-pages" id="morePages">
+    <h2>More pages</h2>
+
+    <div class="page-grid">
+
+      <figure class="page-card">
+        <img src="https://de7i3bh7bgh0d.cloudfront.net/2016/12/09/00/18/38/5ac392e1-a3fa-414b-b400-df28d80541fd/tomie_367.jpg" alt="A manga page from Soichi">
+      </figure>
+
+      <figure class="page-card">
+        <img src="https://i.pinimg.com/736x/2f/b7/5c/2fb75c7a7195b4c4d3993c16433b8af1.jpg" alt="A manga page from Soichi">
+      </figure>
+
+      <figure class="page-card">
+        <img src="https://retrofuturista.com/wp-content/uploads/2023/01/Tomie-by-Junji-Ito-Review-2.jpg" alt="A manga page from Soichi">
+      </figure>
+
+      <figure class="page-card">
+        <img src="https://i.pinimg.com/736x/53/a6/9b/53a69b9174c5e0f48b8cf020d60708db.jpg" alt="A manga page from Soichi">
+      </figure>
+
+       <figure class="page-card">
+        <img src="https://miro.medium.com/1*Pb6L7HU2HkhHvNBkvpROCw@2x.jpeg" alt="A manga page from Soichi">
+      </figure>
+
+       <figure class="page-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7cnGaR_MVWCqG_uEzq6qATU0dns4ZsK9wFVEF8anq_5xpr1dH97TTRRw&s=10" alt="A manga page from Soichi">
+      </figure>
+
+
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -83,7 +83,7 @@ body::after {
 .face.front {
   inset: 0;
   transform: translateZ(calc(var(--d) / 2));
-  background: url("images/soichi-cover.jpg") center / 100% 100%;
+  background: var(--cover, url("images/soichi-cover.jpg")) center / 100% 100%;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
 }
 
@@ -93,7 +93,7 @@ body::after {
   width: var(--d);
   left: calc(50% - var(--d) / 2);
   transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
-  background: url("images/soichi-spine.png") center / 100% 100%;
+  background: var(--spine, url("images/soichi-spine.png")) center / 100% 100%;
 }
 
 .face.back {
@@ -285,20 +285,13 @@ body.home {
 }
 
 /* ---------- the transition: spine flips to show the cover ---------- */
-body.opening .book-link .book3d {
-  /* cover ends flat on the screen plane, same size as on the book page */
-  transform: translateY(var(--dy, 0px)) translateZ(calc(var(--d) / -2)) rotateY(0deg);
+body.opening .book-link.chosen .book3d {
+  transform: translate(var(--dx, 0px), var(--dy, 0px)) translateZ(calc(var(--d) / -2)) rotateY(0deg);
   transition: transform 1.3s var(--flip-ease);
 }
 
-.masthead, .bubble, .shelf, .shadow, .fine { transition: opacity .6s ease; }
-
-body.opening .masthead,
-body.opening .bubble,
-body.opening .shelf,
-body.opening .shadow,
-body.opening .fine { opacity: 0; }
-
+.book-link { transition: opacity .5s ease; }
+body.opening .book-link:not(.chosen) { opacity: 0; }
 
 /* =========================================================
    BOOK PAGE  (the open book)
@@ -616,7 +609,7 @@ body.book-page .scene {
 }
 body.opened .scroll-hint { opacity: 1; pointer-events: auto; }
 
-/* the gallery */
+/* more pages */
 .more-pages {
   position: relative;
   z-index: 2;
@@ -662,3 +655,64 @@ body.opened .scroll-hint { opacity: 1; pointer-events: auto; }
   background: var(--paper);
   border-top: 3px solid var(--ink);
 }
+
+/* ---------- books on shelf! ---------- */
+.stage { gap: 36px; }
+.shadow { width: calc(var(--d) * 5.4); }
+.bubble { left: calc(50% + var(--d) + 52px); }
+
+/* ---------- speech bubbles over books ---------- */
+.book-link .bubble {
+  left: 50%;
+  top: auto;
+  bottom: calc(100% + 36px);
+  width: max-content;
+  max-width: 260px;
+  opacity: 0;
+  pointer-events: none;
+  animation: none;
+  transform: translateX(-50%) scale(.6) rotate(-2deg);
+  transform-origin: 50% 100%;
+  transition: opacity .2s ease, transform .25s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.book-link:hover { z-index: 10; } 
+
+.book-link:hover .bubble,
+.book-link:focus-visible .bubble {
+  opacity: 1;
+  transform: translateX(-50%) scale(1) rotate(-2deg);
+}
+
+/* tail points down at the book */
+.book-link .bubble::before,
+.book-link .bubble::after {
+  display: block;
+  top: auto;
+  left: 50%;
+  border-style: solid;
+  border-color: transparent;
+}
+.book-link .bubble::before {
+  bottom: -30px;
+  margin-left: -16px;
+  border-width: 30px 16px 0 16px;
+  border-top-color: var(--ink);
+}
+.book-link .bubble::after {
+  bottom: -21px;
+  margin-left: -11px;
+  border-width: 22px 11px 0 11px;
+  border-top-color: var(--paper);
+}
+
+/* hide the bubble while the book is flipping open */
+body.opening .book-link .bubble { opacity: 0; }
+
+/* fade out the title, shelf and footer while a book flips open */
+.masthead, .shelf, .shadow, .fine { transition: opacity .6s ease; }
+
+body.opening .masthead,
+body.opening .shelf,
+body.opening .shadow,
+body.opening .fine { opacity: 0; }

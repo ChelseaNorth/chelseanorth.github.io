@@ -17,11 +17,10 @@
   </header>
 
   <main class="stage">
-    <!-- speech bubble -->
-    <p class="bubble">Curse you! I'll curse you!</p>
 
-    <!-- the book: a spine that flips to show the cover. Clicking goes to book.html -->
-    <a class="book-link" id="bookLink" href="book.html" aria-label="Open Soichi by Junji Ito">
+    <!-- BOOK 1: Soichi -->
+    <a class="book-link" href="book.html" aria-label="Open Soichi by Junji Ito">
+      <span class="bubble">CURSE YOU! I'LL CURSE YOU!</span>
       <div class="book3d">
         <div class="face front"></div>
         <div class="face spine"></div>
@@ -32,11 +31,44 @@
       </div>
     </a>
 
+    <!-- BOOK 2: Tomie-->
+    <a class="book-link" href="tomie.html" aria-label="Open Tomie by Junji Ito"
+       style="--d: calc(var(--h) / 4.3);
+              --cover: url('https://m.media-amazon.com/images/I/81QDxVfY65L._AC_UF1000,1000_QL80_.jpg');
+              --spine: url('images/tomie-spine.png');">
+      <span class="bubble">I'LL ALWAYS COME BACK...</span>
+      <div class="book3d">
+        <div class="face front"></div>
+        <div class="face spine"></div>
+        <div class="face back"></div>
+        <div class="face fore-edge"></div>
+        <div class="face top"></div>
+        <div class="face bottom"></div>
+      </div>
+    </a>
+
+     <!-- BOOK 3: Lovesickness -->
+<a class="book-link" href="lovesickness.html"
+   style="--d: calc(var(--h) / 7);
+          --cover: url('https://m.media-amazon.com/images/I/81JjPEWKtDL._AC_UF1000,1000_QL80_.jpg');
+          --spine: url('images/lovesickness-spine.png');">
+  <span class="bubble">A fiendish love... an unearthly love...</span>
+  <div class="book3d">
+    <div class="face front"></div>
+    <div class="face spine"></div>
+    <div class="face back"></div>
+    <div class="face fore-edge"></div>
+    <div class="face top"></div>
+    <div class="face bottom"></div>
+  </div>
+</a>
     <div class="shadow"></div>
     <div class="shelf"></div>
   </main>
 
-
+  <footer class="fine">
+    &#9888; Contains graphic horror imagery &middot; Art &copy; Junji Ito / VIZ Media
+  </footer>
 
   <script src="script.js"></script>
 </body>
