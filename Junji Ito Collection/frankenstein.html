@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tomie | Junji Ito Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="book-page">
+
+  <a class="close" id="closeBtn" href="shelf.html">&larr; Close book</a>
+
+  <main class="scene">
+    <div class="openbook">
+
+      <!-- dark cover board behind the spread -->
+      <div class="board"></div>
+
+      <!-- RIGHT PAGE: the story -->
+      <section class="page right">
+        <p class="kicker">Junji Ito Story Collection &middot; VIZ Media</p>
+        <h1 class="book-title">Frankenstein</h1>
+
+        <div class="chips">
+          <span class="chip">Supernatural</span>
+          <span class="chip">Short stories</span>
+        </div>
+
+        <p class="hook">The tragic creature!</p>
+
+        <p class="story">
+          Junji Ito's horror manga adaptation of Mary Shelley's Frankenstein.
+        </p>
+
+        <!--Boxes on the bottom of the book-->
+
+        <dl class="facts">
+          <div><dt>11</dt><dd>stories</dd></div>
+          <div><dt>408</dt><dd>pages</dd></div>
+          <div><dt>$25</dt><dd>price</dd></div>
+        </dl>
+
+    
+      </section>
+
+      <!-- THE FLIPPING COVER: front = cover, back = left page (a manga page) -->
+      <div class="flip">
+       <div class="side front" role="img" aria-label="frankenstein book cover"
+     style="background-image: url('https://i.redd.it/gojz01yulgde1.jpg'); background-size: cover; background-position: center;"></div>
+        <div class="side back">
+          <figure class="snap">
+            <span class="tape"></span>
+            <img src="images/frankenstein-page.jpg" alt="A manga page from Frankenstein">
+        
+          </figure>
+          <p class="snap-caption">A page from my copy</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+<a class="scroll-hint" href="#morePages">More pages &darr;</a>
+
+    <section class="more-pages" id="morePages">
+    <h2>More pages</h2>
+
+    <div class="page-grid">
+
+      <figure class="page-card">
+        <img src="https://the-comics-journal.sfo3.digitaloceanspaces.com/wp-content/uploads/2018/10/Frankenstein_053.jpg" alt="A manga page from Soichi">
+      </figure>
+
+      <figure class="page-card">
+        <img src="https://de7i3bh7bgh0d.cloudfront.net/2018/10/30/18/22/45/d8f37815-d5e3-4033-bf33-6cb90ca6be04/FKS01_176.png" alt="A manga page from Soichi">
+      </figure>
+
+      <figure class="page-card">
+        <img src="https://farm6.static.flickr.com/5123/5307659758_9fb9921b7c_b.jpg" alt="A manga page from Soichi">
+      </figure>
+
+      <figure class="page-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxdtMilpSIt3aiplOP5wM5elsPjvvRhj_ea-hOthZdgioeF5fgkmhukokW&s=10" alt="A manga page from Soichi">
+      </figure>
+
+       <figure class="page-card">
+        <img src="https://static0.srcdn.com/wordpress/wp-content/uploads/2022/04/Junji-Itos-Frankenstein-manga-adaptation.jpg?q=50&fit=crop&w=825&dpr=1.5" alt="A manga page from Soichi">
+      </figure>
+
+       <figure class="page-card">
+        <img src="https://www.mangaguide.de/bilder/manga/3622.jpg" alt="A manga page from Soichi">
+      </figure>
+
+
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

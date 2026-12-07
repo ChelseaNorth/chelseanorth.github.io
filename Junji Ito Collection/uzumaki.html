@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tomie | Junji Ito Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="book-page">
+
+  <a class="close" id="closeBtn" href="shelf.html">&larr; Close book</a>
+
+  <main class="scene">
+    <div class="openbook">
+
+      <!-- dark cover board behind the spread -->
+      <div class="board"></div>
+
+      <!-- RIGHT PAGE: the story -->
+      <section class="page right">
+        <p class="kicker">Junji Ito Story Collection &middot; VIZ Media</p>
+        <h1 class="book-title">Uzumaki</h1>
+
+        <div class="chips">
+          <span class="chip">Supernatural</span>
+          <span class="chip">Short stories</span>
+        </div>
+
+        <p class="hook">This town is going mad!</p>
+
+        <p class="story">
+        Uzumaki is Japanese for spiral. This story is about a small town that is cursed
+        by spirals, which drive the residents mad and cause spiral transformations. 
+        </p>
+
+        <!--Boxes on the bottom of the book-->
+
+        <dl class="facts">
+          <div><dt>19</dt><dd>stories</dd></div>
+          <div><dt>648</dt><dd>pages</dd></div>
+          <div><dt>$25</dt><dd>price</dd></div>
+        </dl>
+
+    
+      </section>
+
+      <!-- THE FLIPPING COVER: front = cover, back = left page (a manga page) -->
+      <div class="flip">
+       <div class="side front" role="img" aria-label="Uzumaki book cover"
+     style="background-image: url('https://m.media-amazon.com/images/I/81CfbcFFyHL._AC_UF1000,1000_QL80_.jpg'); background-size: cover; background-position: center;"></div>
+        <div class="side back">
+          <figure class="snap">
+            <span class="tape"></span>
+            <img src="images/uzumaki-page.jpg" alt="A manga page from Uzumaki">
+        
+          </figure>
+          <p class="snap-caption">A page from my copy</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+<a class="scroll-hint" href="#morePages">More pages &darr;</a>
+
+    <section class="more-pages" id="morePages">
+    <h2>More pages</h2>
+
+    <div class="page-grid">
+
+      <figure class="page-card">
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/hostedimages/1741222493i/36664604.jpg" alt="A manga page from Soichi">
+      </figure>
+
+      <figure class="page-card">
+        <img src="https://miro.medium.com/v2/resize:fit:694/0*B935623o37Rt-1uo.jpg" alt="A manga page from Soichi">
+      </figure>
+
+      <figure class="page-card">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivjHUPwkiq_2n5KgLiwV034emAtskx9F5bd62DZtq2DzqzTsFnyNn9LcPMeWB2tUYZCewV4E7XEVWUF8SPYcU2aYoFT8bO4gcgXZ7dUsJALauZfgpYDe33L4vajCRLfADldRECVyBW7UQ/s1600/Uzamaki-tongue.jpg" alt="A manga page from Soichi">
+      </figure>
+
+      <figure class="page-card">
+        <img src="https://amanjareads.com/wp-content/uploads/2023/05/2023-05-09_030039-694x1024.jpeg" alt="A manga page from Soichi">
+      </figure>
+
+       <figure class="page-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2pAh5bH6a_bD1LxVSOFVWXJKzRIMLTaPP3Ov5bUy2XYlLTW_j5e58Sos&s=10" alt="A manga page from Soichi">
+      </figure>
+
+       <figure class="page-card">
+        <img src="https://rehnwriter.com/wp-content/uploads/2021/10/junji-ito-uzumaki-escape-2.jpg.png" alt="A manga page from Soichi">
+      </figure>
+
+
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

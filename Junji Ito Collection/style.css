@@ -716,3 +716,71 @@ body.opening .masthead,
 body.opening .shelf,
 body.opening .shadow,
 body.opening .fine { opacity: 0; }
+
+/* so the back of the book doesn't show */
+.stage { perspective: none; }
+.book-link { perspective: 1800px; }
+
+/* ===== MORE PAGES: one page per screen, snaps as you scroll ===== */
+html { scroll-snap-type: y proximity; }
+
+.page-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.page-card,
+.page-card:nth-child(even) {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;        /* image on top, caption underneath */
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  scroll-snap-align: center;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  transform: none;               /* the tilt now lives on the image */
+}
+
+.page-card img {
+  width: auto;
+  height: auto;
+  max-height: 80vh;              /* leaves room for the caption */
+  max-width: min(92vw, 900px);
+  background: #fff;
+  border: 4px solid var(--ink);
+  box-shadow: 12px 12px 0 var(--red);
+  transition: transform .4s ease;
+}
+
+.page-card:nth-child(odd)  img { transform: rotate(-1deg); }
+.page-card:nth-child(even) img { transform: rotate(1deg); }
+.page-card img:hover { transform: rotate(0deg) scale(1.02); }
+
+.page-card figcaption {
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--red);
+}
+
+/* ===== bigger manga page on the left side of the open book ===== */
+.side.back {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;       /* centers the picture + caption vertically */
+  padding: calc(var(--w) * .04) calc(var(--w) * .075) calc(var(--w) * .04) calc(var(--w) * .04);
+}
+
+.snap { transform: rotate(-.6deg); }   /* a softer tilt, so less of the picture is lost to it */
+
+.snap-caption { margin: 1em 0 0; }
+
+/* ===== bigger open book (book pages only) ===== */
+body.book-page {
+  --h: min(80vh, 860px, calc((100vw - 32px) / 1.25));
+  --w: calc(var(--h) * 0.624);   /* must be repeated here so the width follows the new height */
+}
